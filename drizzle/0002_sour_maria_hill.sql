@@ -1,0 +1,1 @@
+ALTER TABLE `consultations` MODIFY COLUMN `messages` json;

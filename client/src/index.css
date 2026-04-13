@@ -1,0 +1,406 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 浅色医疗专业主题 */
+  --radius: 0.625rem;
+
+  /* 背景与前景 */
+  --background: oklch(0.98 0.003 240);
+  --foreground: oklch(0.18 0.025 240);
+
+  /* 卡片 */
+  --card: oklch(1.0 0.000 0);
+  --card-foreground: oklch(0.18 0.025 240);
+
+  /* 弹出层 */
+  --popover: oklch(1.0 0.000 0);
+  --popover-foreground: oklch(0.18 0.025 240);
+
+  /* 主色：医疗蓝绿 */
+  --primary: oklch(0.52 0.18 210);
+  --primary-foreground: oklch(1.0 0.000 0);
+
+  /* 次要色 */
+  --secondary: oklch(0.94 0.010 220);
+  --secondary-foreground: oklch(0.28 0.030 240);
+
+  /* 静音色 */
+  --muted: oklch(0.95 0.008 220);
+  --muted-foreground: oklch(0.48 0.020 230);
+
+  /* 强调色：浅蓝 */
+  --accent: oklch(0.92 0.025 210);
+  --accent-foreground: oklch(0.30 0.060 210);
+
+  /* 危险色 */
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1.0 0.000 0);
+
+  /* 边框与输入 */
+  --border: oklch(0.88 0.012 220);
+  --input: oklch(0.92 0.008 220);
+  --ring: oklch(0.52 0.18 210);
+
+  /* 图表色 */
+  --chart-1: oklch(0.52 0.18 210);
+  --chart-2: oklch(0.55 0.16 165);
+  --chart-3: oklch(0.60 0.14 250);
+  --chart-4: oklch(0.65 0.18 75);
+  --chart-5: oklch(0.55 0.20 25);
+
+  /* 侧边栏 */
+  --sidebar: oklch(0.97 0.005 220);
+  --sidebar-foreground: oklch(0.18 0.025 240);
+  --sidebar-primary: oklch(0.52 0.18 210);
+  --sidebar-primary-foreground: oklch(1.0 0.000 0);
+  --sidebar-accent: oklch(0.92 0.025 210);
+  --sidebar-accent-foreground: oklch(0.30 0.060 210);
+  --sidebar-border: oklch(0.88 0.012 220);
+  --sidebar-ring: oklch(0.52 0.18 210);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: oklch(0.97 0.005 220);
+    min-height: 100vh;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* ===== 医疗专业浅色主题组件 ===== */
+
+/* 主色渐变文字 */
+.gradient-text-primary {
+  background: linear-gradient(135deg, oklch(0.45 0.20 210), oklch(0.52 0.18 210), oklch(0.50 0.16 195));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 医疗卡片 */
+.med-card {
+  background: oklch(1.0 0.000 0);
+  border: 1px solid oklch(0.88 0.012 220);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.04);
+  transition: all 0.2s ease;
+}
+.med-card:hover {
+  border-color: oklch(0.52 0.18 210 / 0.4);
+  box-shadow: 0 4px 16px oklch(0.52 0.18 210 / 0.10), 0 2px 6px oklch(0 0 0 / 0.06);
+  transform: translateY(-1px);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, oklch(0.52 0.18 210), oklch(0.48 0.20 220));
+  color: oklch(1.0 0.000 0);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px oklch(0.52 0.18 210 / 0.30);
+}
+.btn-primary:hover {
+  box-shadow: 0 4px 16px oklch(0.52 0.18 210 / 0.45);
+  transform: translateY(-1px);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: oklch(1.0 0.000 0);
+  color: oklch(0.52 0.18 210);
+  font-weight: 600;
+  border: 1.5px solid oklch(0.52 0.18 210);
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: oklch(0.92 0.025 210);
+}
+
+/* 统计卡片 */
+.stat-card {
+  background: oklch(1.0 0.000 0);
+  border: 1px solid oklch(0.88 0.012 220);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.05);
+}
+
+/* 免责声明横幅 */
+.disclaimer-banner {
+  background: linear-gradient(135deg, oklch(0.97 0.025 75), oklch(0.97 0.020 50));
+  border: 1px solid oklch(0.85 0.060 75);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+/* 聊天气泡 - 用户 */
+.chat-bubble-user {
+  background: linear-gradient(135deg, oklch(0.52 0.18 210), oklch(0.48 0.20 220));
+  color: oklch(1.0 0.000 0);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+/* 聊天气泡 - AI */
+.chat-bubble-ai {
+  background: oklch(1.0 0.000 0);
+  border: 1px solid oklch(0.88 0.012 220);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.05);
+}
+
+/* 功能区块背景 */
+.section-bg {
+  background: oklch(0.97 0.005 220);
+}
+
+/* 标签/徽章 */
+.badge-primary {
+  background: oklch(0.92 0.040 210);
+  color: oklch(0.38 0.18 210);
+  border: 1px solid oklch(0.80 0.060 210);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-success {
+  background: oklch(0.93 0.040 155);
+  color: oklch(0.38 0.16 155);
+  border: 1px solid oklch(0.80 0.060 155);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-warning {
+  background: oklch(0.96 0.060 75);
+  color: oklch(0.45 0.16 75);
+  border: 1px solid oklch(0.85 0.080 75);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-danger {
+  background: oklch(0.95 0.050 25);
+  color: oklch(0.45 0.20 25);
+  border: 1px solid oklch(0.85 0.080 25);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* 严重程度 */
+.severity-mild {
+  background: oklch(0.93 0.040 155);
+  color: oklch(0.38 0.16 155);
+  border: 1px solid oklch(0.80 0.060 155);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.severity-moderate {
+  background: oklch(0.96 0.060 75);
+  color: oklch(0.45 0.16 75);
+  border: 1px solid oklch(0.85 0.080 75);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.severity-severe {
+  background: oklch(0.95 0.050 25);
+  color: oklch(0.45 0.20 25);
+  border: 1px solid oklch(0.85 0.080 25);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 6px;
+  border-radius: 9999px;
+  background: oklch(0.90 0.015 220);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, oklch(0.52 0.18 210), oklch(0.55 0.16 195));
+  transition: width 0.8s ease;
+}
+
+/* 分割线 */
+.divider {
+  border: none;
+  border-top: 1px solid oklch(0.90 0.010 220);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: oklch(0.95 0.005 220); }
+::-webkit-scrollbar-thumb { background: oklch(0.78 0.020 220); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.52 0.18 210 / 0.6); }
+
+/* 上传区域 */
+.upload-zone {
+  border: 2px dashed oklch(0.78 0.040 210);
+  border-radius: var(--radius);
+  background: oklch(0.97 0.010 210);
+  transition: all 0.2s ease;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: oklch(0.52 0.18 210);
+  background: oklch(0.94 0.020 210);
+}
+
+/* 医学报告展示 */
+.report-section {
+  background: oklch(0.98 0.005 220);
+  border: 1px solid oklch(0.90 0.010 220);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.report-section-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: oklch(0.52 0.18 210);
+  margin-bottom: 0.5rem;
+}
+
+/* 导航高亮 */
+.nav-active {
+  color: oklch(0.52 0.18 210);
+  font-weight: 600;
+}
+
+/* 页面标题区 */
+.page-header {
+  background: linear-gradient(135deg, oklch(0.52 0.18 210 / 0.06), oklch(0.50 0.16 195 / 0.04));
+  border-bottom: 1px solid oklch(0.88 0.012 220);
+  padding: 2rem 0;
+}
+
+/* 医学数据库搜索框 */
+.search-input {
+  background: oklch(1.0 0.000 0);
+  border: 1.5px solid oklch(0.85 0.015 220);
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+.search-input:focus {
+  outline: none;
+  border-color: oklch(0.52 0.18 210);
+  box-shadow: 0 0 0 3px oklch(0.52 0.18 210 / 0.12);
+}
+
+/* 动画 */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.4s ease forwards; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.animate-pulse-soft { animation: pulse-soft 1.5s ease-in-out infinite; }
+
+/* 打字光标 */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink::after { content: '▋'; animation: blink 1s step-end infinite; color: oklch(0.52 0.18 210); font-size: 0.8em; }

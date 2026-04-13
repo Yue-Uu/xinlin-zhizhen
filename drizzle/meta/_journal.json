@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1775811869247,
+      "tag": "0000_fixed_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1775812023219,
+      "tag": "0001_fixed_azazel",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1775812055494,
+      "tag": "0002_sour_maria_hill",
+      "breakpoints": true
+    }
+  ]
+}
